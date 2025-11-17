@@ -1,0 +1,184 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout title="Project Structure" description="A tree view of the project structure.">
+  <section class="container mx-auto px-6 py-12">
+    <h1 class="text-4xl font-bold text-gray-900 mb-8">Project Structure</h1>
+    <p class="mb-6 text-gray-700">
+      Below is a tree-like representation of the project's file and directory structure. This overview helps in understanding the organization of the codebase, including components, pages, layouts, and content.
+    </p>
+
+    <div class="prose lg:prose-xl mb-8 p-6 bg-white rounded-lg shadow">
+      <h2>Introduction to Astro</h2>
+      <p>
+        Astro is a modern static site builder that delivers blazing-fast performance by shipping zero JavaScript by default. It allows you to build websites using your favorite UI frameworks like React, Vue, Svelte, or even plain HTML, and then renders them to static HTML at build time. This approach results in faster load times, better SEO, and a simpler development experience.
+      </p>
+      <p>
+        Key features of Astro include:
+      </p>
+      <ul>
+        <li>**Island Architecture:** Ship small, isolated JavaScript components ("islands") only where interactivity is needed, reducing client-side JavaScript.</li>
+        <li>**Framework Agnostic:** Use any UI framework you prefer, or mix and match them within the same project.</li>
+        <li>**Content-focused:** Excellent support for Markdown, MDX, and other content formats, making it ideal for blogs, documentation, and e-commerce sites.</li>
+        <li>**Server-first API Design:** Astro renders your components to HTML on the server, resulting in faster page loads and improved accessibility.</li>
+      </ul>
+    </div>
+
+    <div class="prose lg:prose-xl mb-8 p-6 bg-white rounded-lg shadow">
+      <h2>Astro Setup</h2>
+      <p>
+        To get started with an Astro project, you typically follow these steps:
+      </p>
+      <ol>
+        <li>
+          <strong>Create a new Astro project:</strong>
+          <pre><code class="language-bash">npm create astro@latest</code></pre>
+          This command will guide you through setting up a new project, asking about your preferred template, TypeScript usage, and more.
+        </li>
+        <li>
+          <strong>Install dependencies:</strong>
+          <pre><code class="language-bash">npm install</code></pre>
+          Navigate into your new project directory and install the necessary packages.
+        </li>
+        <li>
+          <strong>Start the development server:</strong>
+          <pre><code class="language-bash">npm run dev</code></pre>
+          This command starts a local development server, usually at `http://localhost:4321`, where you can see your project in action.
+        </li>
+        <li>
+          <strong>Build for production:</strong>
+          <pre><code class="language-bash">npm run build</code></pre>
+          When your project is ready for deployment, this command compiles your Astro project into static HTML, CSS, and JavaScript files, optimized for performance.
+        </li>
+      </ol>
+      <p>
+        Astro's flexibility allows you to integrate various UI frameworks and tools, making it a powerful choice for modern web development.
+      </p>
+    </div>
+
+    <div class="prose lg:prose-xl mb-8 p-6 bg-white rounded-lg shadow">
+      <h2>Project README</h2>
+      <p># Astro Starter Kit: Basics</p>
+
+      <p>```sh
+npm create astro@latest -- --template basics
+```</p>
+
+      <p>&gt; 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!</p>
+
+      <h3>🚀 Project Structure</h3>
+
+      <p>Inside of your Astro project, you'll see the following folders and files:</p>
+
+      <p>```text
+/
+├── public/
+│   └── favicon.svg
+├── src
+│   ├── assets
+│   │   └── astro.svg
+│   ├── components
+│   │   └── Welcome.astro
+│   ├── layouts
+│   │   └── Layout.astro
+│   └── pages
+│       └── index.astro
+└── package.json
+```</p>
+
+      <p>To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).</p>
+
+      <h3>🧞 Commands</h3>
+
+      <p>All commands are run from the root of the project, from a terminal:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Command</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>npm install</code></td>
+            <td>Installs dependencies</td>
+          </tr>
+          <tr>
+            <td><code>npm run dev</code></td>
+            <td>Starts local dev server at <code>localhost:4321</code></td>
+          </tr>
+          <tr>
+            <td><code>npm run build</code></td>
+            <td>Build your production site to <code>./dist/</code></td>
+          </tr>
+          <tr>
+            <td><code>npm run preview</code></td>
+            <td>Preview your build locally, before deploying</td>
+          </tr>
+          <tr>
+            <td><code>npm run astro ...</code></td>
+            <td>Run CLI commands like <code>astro add</code>, <code>astro check</code></td>
+          </tr>
+          <tr>
+            <td><code>npm run astro -- --help</code></td>
+            <td>Get help using the Astro CLI</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>👀 Want to learn more?</h3>
+
+      <p>Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).</p>
+    </div>
+
+    <pre class="bg-gray-100 p-6 rounded-lg text-sm overflow-auto">
+/home/phamhung/Work/headless-web/it-outsourcing-landing-page/
+├───.gitignore
+├───astro.config.mjs
+├───package-lock.json
+├───package.json
+├───README.md
+├───tsconfig.json
+├───.astro/
+│   └───collections/...
+├───.git/...
+├───.vscode/
+│   ├───extensions.json
+│   └───launch.json
+├───node_modules/...
+├───public/
+│   └───favicon.svg
+└───src/
+    ├───assets/
+    │   ├───astro.svg
+    │   └───background.svg
+    ├───components/
+    │   ├───AboutUs.astro
+    │   ├───Carousel.jsx
+    │   ├───ContactForm.jsx
+    │   ├───Hero.astro
+    │   ├───Services.astro
+    │   ├───Welcome.astro
+    │   └───WhyChooseUs.astro
+    ├───content/
+    │   ├───config.ts
+    │   └───blog/
+    │       ├───cloud-data-security.md
+    │       └───web-trends-2025.md
+    ├───layouts/
+    │   ├───Layout.astro
+    │   └───MainLayout.astro
+    ├───pages/
+    │   ├───blog.astro
+    │   ├───index.astro
+    │   └───blog/
+    │       └───[...slug].astro
+    ├───scripts/
+    │   └───aos.js
+    └───styles/
+        └───global.css
+    </pre>
+  </section>
+</MainLayout>
