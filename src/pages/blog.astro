@@ -1,0 +1,28 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { getCollection } from 'astro:content';
+
+const allBlogPosts = await getCollection('blog');
+---
+
+<MainLayout title="Blog của chúng tôi - IT Outsourcing Co." description="Các bài viết và tin tức mới nhất từ IT Outsourcing Co. về công nghệ, phát triển phần mềm và xu hướng ngành IT.">
+  <section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-6">
+      <h1 class="text-4xl md:text-5xl font-bold text-gray-800 text-center mb-12" data-aos="fade-up">Blog của chúng tôi</h1>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+        {allBlogPosts.map((post) => (
+          <a href={`/blog/${post.slug}`} class="block bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+            {post.data.heroImage && (
+              <img src={post.data.heroImage} alt={post.data.title} class="w-full h-48 object-cover rounded-t-xl" />
+            )}
+            <div class="p-6">
+              <h2 class="text-xl font-semibold text-gray-900 mb-2">{post.data.title}</h2>
+              <p class="text-gray-600 text-sm mb-4">{post.data.description}</p>
+              <p class="text-blue-600 text-sm font-medium">Đọc thêm &rarr;</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</MainLayout>

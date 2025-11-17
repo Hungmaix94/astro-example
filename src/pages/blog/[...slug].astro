@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import MainLayout from '../../layouts/MainLayout.astro';
+
+export async function getStaticPaths() {
+  const blogEntries = await getCollection('blog');
+  return blogEntries.map(entry => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+---
+
+<MainLayout title={entry.data.title} description={entry.data.description}>
+  <article class="py-16 bg-gray-50">
+    <div class="container mx-auto px-6 max-w-3xl">
+      {entry.data.heroImage && (
+        <img src={entry.data.heroImage} alt={entry.data.title} class="w-full h-64 object-cover rounded-lg mb-8 shadow-md" />
+      )}
+      <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4" data-aos="fade-up">{entry.data.title}</h1>
+      <p class="text-gray-600 text-sm mb-6">
+        Đăng ngày: {entry.data.pubDate.toLocaleDateString('vi-VN')}
+        {entry.data.updatedDate && ` | Cập nhật: ${entry.data.updatedDate.toLocaleDateString('vi-VN')}`}
+      </p>
+      <div class="prose prose-lg max-w-none text-gray-700" data-aos="fade-up" data-aos-delay="100">
+        <Content />
+      </div>
+    </div>
+  </article>
+</MainLayout>
